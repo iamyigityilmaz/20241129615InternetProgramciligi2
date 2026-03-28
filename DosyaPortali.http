@@ -1,0 +1,6 @@
+@DosyaPortali_HostAddress = http://localhost:5139
+
+GET {{DosyaPortali_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
