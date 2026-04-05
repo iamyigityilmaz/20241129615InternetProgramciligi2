@@ -95,6 +95,45 @@ namespace DosyaPortali.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("DosyaPortali.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Resmi Evraklar"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Kurulumlar ve Araçlar"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Medya ve Tasarım Arşivi"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Raporlar ve Analizler"
+                        });
+                });
+
             modelBuilder.Entity("DosyaPortali.Models.FileItem", b =>
                 {
                     b.Property<int>("Id")
@@ -106,6 +145,9 @@ namespace DosyaPortali.Migrations
                     b.Property<string>("AppUserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Extension")
                         .IsRequired()
@@ -128,6 +170,8 @@ namespace DosyaPortali.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AppUserId");
+
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("FileItems");
                 });
@@ -273,7 +317,13 @@ namespace DosyaPortali.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("DosyaPortali.Models.Category", "Category")
+                        .WithMany("FileItems")
+                        .HasForeignKey("CategoryId");
+
                     b.Navigation("AppUser");
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -325,6 +375,11 @@ namespace DosyaPortali.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("DosyaPortali.Models.Category", b =>
+                {
+                    b.Navigation("FileItems");
                 });
 #pragma warning restore 612, 618
         }

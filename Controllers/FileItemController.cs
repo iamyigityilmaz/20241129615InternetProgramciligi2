@@ -2,9 +2,8 @@
 using DosyaPortali.Models;
 using DosyaPortali.Repositories;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity; 
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace DosyaPortali.Controllers
 {
@@ -15,7 +14,7 @@ namespace DosyaPortali.Controllers
     {
         private readonly IRepository<FileItem> _repository;
         private readonly IWebHostEnvironment _env;
-        private readonly UserManager<AppUser> _userManager; 
+        private readonly UserManager<AppUser> _userManager;
 
         public FileItemController(IRepository<FileItem> repository, IWebHostEnvironment env, UserManager<AppUser> userManager)
         {
@@ -42,7 +41,7 @@ namespace DosyaPortali.Controllers
         }
 
         [HttpPost("upload")]
-        public async Task<IActionResult> UploadFile(IFormFile file)
+        public async Task<IActionResult> UploadFile(IFormFile file, [FromForm] int? categoryId)
         {
             if (file == null || file.Length == 0) return BadRequest("Dosya seçilmedi.");
 
@@ -70,7 +69,8 @@ namespace DosyaPortali.Controllers
                 Extension = Path.GetExtension(file.FileName),
                 Size = file.Length,
                 UploadDate = DateTime.Now,
-                AppUserId = user.Id 
+                AppUserId = user.Id,
+                CategoryId = categoryId
             };
 
             await _repository.AddAsync(fileItem);
